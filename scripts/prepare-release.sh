@@ -12,6 +12,6 @@ git merge --no-edit origin/master
 npm version "$version" --no-git-tag-version
 git add package.json package-lock.json
 git commit -m "Release website $version"
-python3 scripts/release-gate.py --base origin/master
+python3 scripts/release-gate.py --base "$(git rev-parse origin/master)" | grep -Fx release=true
 git push -u origin "$branch"
 gh pr create --head "$branch" --base master --title "Release website $version" --body "Publish the independently versioned Papyrus website."
