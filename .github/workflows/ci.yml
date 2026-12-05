@@ -19,6 +19,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: python3 -m unittest discover -s scripts/tests -v
+      - run: python3 scripts/check_deployment.py
       - run: npm ci
       - run: npm test
       - run: npm run build

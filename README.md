@@ -1,6 +1,6 @@
 # Papyrus website
 
-Public landing page for [Papyrus](https://github.com/PapyrusReader/papyrus), a free, open-source book library and reader. The website introduces the library, reading and optional sync features, presents the intended product feature set and format support, and directs visitors to the web app and separate direct downloads for Windows, Linux, Android bundles, and web archives.
+Public landing page for [Papyrus](https://github.com/PapyrusReader/client), a free, open-source book library and reader. The website introduces the library, reading and optional sync features, presents the intended product feature set and format support, and directs visitors to the web app and separate direct downloads for Windows, Linux, Android bundles, and web archives.
 
 ## Getting Started
 
@@ -76,18 +76,17 @@ An administrator installs `deploy/compose.yml` at
 dedicated upload account. After installing the first static build into
 `site/releases/<commit>` and linking `site/current` to that relative path, run
 `docker compose -f compose.yml up -d --wait` from this directory. The shared
-proxy/network must be provisioned first from `PapyrusReader/observability` (`observability/edge` in the workspace)
+proxy/network must be provisioned first from `observability/edge` in the Papyrus monorepo
 runbook. Website containers publish no host ports. They do not join the app's
 private network or mount its files.
 
 Ordinary feature/fix PRs target the default `development` branch without a
 version bump. CI builds and tests integration changes without deploying them.
 
-When ready to release, run `npm version patch --no-git-tag-version` to update
-`package.json` and `package-lock.json` in a preparation PR to `development`.
-Then open `development` → `master` and use **Create a merge commit**. Bring
-`master` back into `development` after the release. Keep both long-lived branches
-and do not squash release promotions.
+From a clean checkout at the tested `development` tip, run
+`scripts/prepare-release.sh MAJOR.MINOR.PATCH`. Review the versioned PR into
+`master` and use **Create a merge commit**. Integrate production fixes into
+`development` before the next release.
 After merging into `master`, **Website release** builds only when that version
 increases. It verifies and deploys the archive, checks the public build revision,
 then publishes a GitHub release with its SHA-256 checksum. Run the workflow
