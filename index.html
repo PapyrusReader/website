@@ -120,46 +120,48 @@
         <img width="2560" height="1440" alt="Papyrus library screenshot">
       </dialog>
     </section>
-    <section class="product container" id="about" aria-labelledby="about-title">
+    <section class="features container" id="about" aria-labelledby="about-title">
       <h2 id="about-title">Features</h2>
-      <div class="feature-panels">
-        <article class="feature-panel">
-          <div class="feature-header">
-            <span class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18M20 3v18M4 12h16M4 20h16M7 5v7M11 4v8M15 6l2 6M7 15v5M11 15v5M15 14l2 6"/></svg></span>
-            <h3>Library</h3>
-          </div>
-          <p>Organize physical and digital books with shelves, tags, series, filters, and saved searches. Import files or OPDS books, fetch metadata and covers, edit details, and export your library.</p>
-        </article>
-        <article class="feature-panel">
-          <div class="feature-header">
-            <span class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v15M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/><path d="M5 8h4M5 11h4M15 8h4M15 11h4"/></svg></span>
-            <h3>Reading</h3>
-          </div>
-          <p>Customize fonts, spacing, colors, and layouts, save reading profiles, and switch to e-ink mode. Bookmark pages, highlight passages, and keep searchable notes you can export.</p>
-        </article>
-        <article class="feature-panel">
-          <div class="feature-header">
-            <span class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V13M10 19V9M16 19V4M3 21h18"/><path d="m4 8 6-4 6-2"/></svg></span>
-            <h3>Progress &amp; sync</h3>
-          </div>
-          <p>Track reading time, pages, and completed books, with goals and statistics for physical and digital reading. Sync your library, notes, and reading positions across devices, including changes made offline.</p>
-        </article>
-      </div>
-      <div class="feature-panels feature-panels-secondary">
-        <article class="feature-panel">
-          <div class="feature-header">
-            <span class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9Z"/><path d="M14 2v7h7M7 13h10M7 17h7"/></svg></span>
-            <h3>Book formats</h3>
-          </div>
-          <p>Read e-books, documents, and comics in EPUB, PDF, AZW3, MOBI, TXT, FB2, CBR/CBZ, CBT/CB7, ODT, and DJVU. Your books retain their original format when you export them.</p>
-        </article>
-        <article class="feature-panel">
-          <div class="feature-header">
-            <span class="feature-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg></span>
-            <h3>Storage options</h3>
-          </div>
-          <p>Keep books on your device, use a Papyrus server, or connect Google Drive, OneDrive, Dropbox, WebDAV, or S3. Use the hosted service or <a href="https://docs.papyrus-reader.com/">run your own server</a>.</p>
-        </article>
+      <div class="features-layout">
+        <div class="features-main">
+          <section class="feature">
+            <h3>Organize your books</h3>
+            <p>Keep print books and ebooks in one library, with shelves, tags, series, and saved searches. Import files or books from OPDS catalogs. Look up covers and book details, then edit them in your library.</p>
+          </section>
+          <section class="feature">
+            <h3>Customize the reader</h3>
+            <p>Adjust fonts, spacing, colors, and layout, then save your settings as a reading profile. Switch to e-ink mode, bookmark pages, highlight passages, and take notes you can search and export.</p>
+          </section>
+          <section class="feature">
+            <h3>Track your reading</h3>
+            <p>Set reading goals and track time spent reading, pages read, and books finished across print books and ebooks.</p>
+          </section>
+        </div>
+        <div class="features-reference">
+          <section class="feature">
+            <h3>File formats</h3>
+            <dl class="format-list">
+              <div>
+                <dt>Ebooks</dt>
+                <dd>EPUB, AZW3, MOBI, FB2</dd>
+              </div>
+              <div>
+                <dt>Documents</dt>
+                <dd>PDF, TXT, ODT, DjVu</dd>
+              </div>
+              <div>
+                <dt>Comics</dt>
+                <dd>CBZ, CBR, CB7, CBT</dd>
+              </div>
+            </dl>
+            <p>Export your library with book files in their original formats.</p>
+          </section>
+          <section class="feature">
+            <h3>Storage &amp; sync</h3>
+            <p>Store books on your device, on a Papyrus server, or with Google Drive, OneDrive, Dropbox, WebDAV, or S3.</p>
+            <p>Use the hosted Papyrus service or <a href="https://docs.papyrus-reader.com/">run your own server</a> to sync your library, notes, and reading positions. Changes made offline sync when you reconnect.</p>
+          </section>
+        </div>
       </div>
     </section>
     <section class="downloads" id="downloads" aria-labelledby="downloads-title">
