@@ -16,9 +16,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://papyrus-reader.com/">
   <meta property="og:image" content="https://papyrus-reader.com/public/img/library-light.jpg">
-  <meta property="og:image:width" content="2560">
-  <meta property="og:image:height" content="1440">
-  <meta property="og:image:alt" content="The Papyrus library, showing physical books and ebooks together">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="The Papyrus library with book covers and reading progress">
   <link rel="canonical" href="https://papyrus-reader.com/">
   <script type="application/ld+json">
     {
@@ -84,9 +84,8 @@
       <div class="nav-links" id="nav-links">
         <a href="#about">About</a>
         <a href="#downloads">Downloads</a>
-        <a href="https://docs.papyrus-reader.com/">Docs</a>
         <a href="/status/">Status</a>
-        <a href="https://github.com/PapyrusReader/papyrus">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/PapyrusReader/client">GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
@@ -94,7 +93,7 @@
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Your books, your data,<br><span class="marker-emphasis">every</span> device.</h1>
-        <p class="hero-description">Papyrus is a free, open-source app that brings your physical and digital books into one library. Access your books across devices, track your reading habits, and more.</p>
+        <p class="hero-description">Papyrus is a free, cross-platform application for reading and managing books. Organize your library, customize your reading experience, take notes, track your reading habits, and more.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="https://app.papyrus-reader.com">Try in browser <span
               aria-hidden="true">↗</span></a>
@@ -102,22 +101,63 @@
         </div>
       </div>
       <figure class="library-preview">
-        <a href="public/img/library-light.jpg" data-library-full-size
-          aria-label="Preview the Papyrus library screenshot" aria-haspopup="dialog" aria-controls="library-dialog">
+        <a href="public/img/screenshots/desktop/library-light.webp">
           <picture>
-            <source data-library-dark media="(prefers-color-scheme: dark)"
-              srcset="public/img/library-dark-640.webp 640w, public/img/library-dark-768.webp 768w, public/img/library-dark-1280.webp 1280w, public/img/library-dark-1920.webp 1920w, public/img/library-dark-2560.webp 2560w"
+            <source media="(max-width: 540px) and (prefers-color-scheme: dark)" data-theme-dark="(max-width: 540px)"
+              data-preview="mobile-dark" srcset="public/img/screenshots/mobile/library-dark-432.webp 432w, public/img/screenshots/mobile/library-dark-648.webp 648w, public/img/screenshots/mobile/library-dark.webp 864w"
+              sizes="(max-width: 340px) calc(100vw - 40px), 300px" width="864" height="1872">
+            <source media="(max-width: 540px)"
+              data-preview="mobile-light" srcset="public/img/screenshots/mobile/library-light-432.webp 432w, public/img/screenshots/mobile/library-light-648.webp 648w, public/img/screenshots/mobile/library-light.webp 864w"
+              sizes="(max-width: 340px) calc(100vw - 40px), 300px" width="864" height="1872">
+            <source media="(prefers-color-scheme: dark)" data-theme-dark="all"
+              data-preview="desktop-dark" srcset="public/img/screenshots/desktop/library-dark-640.webp 640w, public/img/screenshots/desktop/library-dark-960.webp 960w, public/img/screenshots/desktop/library-dark-1280.webp 1280w, public/img/screenshots/desktop/library-dark.webp 1920w"
               sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) calc(100vw - 80px), 1260px">
-            <img src="public/img/library-light-1280.webp"
-              srcset="public/img/library-light-640.webp 640w, public/img/library-light-768.webp 768w, public/img/library-light-1280.webp 1280w, public/img/library-light-1920.webp 1920w, public/img/library-light-2560.webp 2560w"
-              sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) calc(100vw - 80px), 1260px" width="2560"
-              height="1440" alt="Papyrus library with physical books and ebooks displayed together in a cover grid"
-              fetchpriority="high">
+            <img src="public/img/screenshots/desktop/library-light-1280.webp"
+              data-preview="desktop-light" srcset="public/img/screenshots/desktop/library-light-640.webp 640w, public/img/screenshots/desktop/library-light-960.webp 960w, public/img/screenshots/desktop/library-light-1280.webp 1280w, public/img/screenshots/desktop/library-light.webp 1920w"
+              sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1340px) calc(100vw - 80px), 1260px"
+              width="1920" height="1080" alt="The Papyrus library with book covers and reading progress" fetchpriority="high">
           </picture>
+          <span class="text-link gallery-link" hidden>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <rect x="6" y="3" width="15" height="15" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12M6 15l4-4 3 3 3-4 5 5"/><circle cx="11" cy="8" r="1"/>
+            </svg>
+            View screenshots
+          </span>
         </a>
       </figure>
-      <dialog id="library-dialog" class="library-dialog" aria-label="Papyrus library screenshot preview">
-        <img width="2560" height="1440" alt="Papyrus library screenshot">
+      <dialog id="gallery" class="library-dialog" aria-label="Papyrus screenshots">
+        <div class="gallery-toolbar">
+          <div class="gallery-layouts" role="group" aria-label="Screenshot layout">
+            <button type="button" data-layout="desktop">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-5 0h10"/></svg>
+              Desktop
+            </button>
+            <button type="button" data-layout="mobile">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              Mobile
+            </button>
+          </div>
+          <button type="button" class="gallery-theme" hidden><svg aria-hidden="true" viewBox="0 0 24 24"></svg></button>
+          <a class="gallery-original" target="_blank" rel="noopener" aria-label="Open full-size screenshot in a new tab" title="Open full size">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 9 15M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg>
+          </a>
+          <button type="button" class="gallery-close" aria-label="Close gallery" title="Close gallery" autofocus>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        <div class="gallery-stage">
+          <img alt="" draggable="false">
+        </div>
+        <button type="button" class="gallery-previous" aria-label="Previous screenshot">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <div class="gallery-caption" aria-live="polite" aria-atomic="true">
+          <strong></strong><span></span>
+        </div>
+        <button type="button" class="gallery-next" aria-label="Next screenshot">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+        <div class="gallery-thumbs" role="group" aria-label="Choose a screenshot"></div>
       </dialog>
     </section>
     <section class="product container" id="about" aria-labelledby="about-title">
@@ -214,7 +254,7 @@
       <div class="open-source-copy">
         <p>Papyrus is published under the AGPL-3.0 license. The source code and development discussions are on GitHub.
           Contributions and bug reports are welcome.</p>
-        <div class="inline-links"><a class="text-link" href="https://github.com/PapyrusReader/papyrus">Source code <span
+        <div class="inline-links"><a class="text-link" href="https://github.com/PapyrusReader/client">Source code <span
               aria-hidden="true">↗</span></a><a class="text-link"
             href="https://docs.papyrus-reader.com/">Documentation <span aria-hidden="true">↗</span></a></div>
       </div>
@@ -226,6 +266,7 @@
     <a href="https://github.com/PapyrusReader/client/blob/master/LICENSE">AGPL-3.0 license</a>
   </footer>
   <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
   <script src="js/services.js" defer></script>
   <script src="js/downloads.js" defer></script>
 </body>

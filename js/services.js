@@ -25,9 +25,12 @@
     if (!Object.keys(links).length) throw new Error('No release downloads');
     return { version: release.tag_name.slice(1), notes: `${repository}/releases/tag/${encodeURIComponent(release.tag_name)}`, links };
   }
+  const checkInterval = 4 * 60 * 60 * 1000;
+  const maxSnapshotAge = checkInterval + 15 * 60 * 1000;
+
   function serviceStatus(snapshot, now = Date.now()) {
     const checkedAt = Date.parse(snapshot?.checked_at);
-    if (!Number.isFinite(checkedAt) || checkedAt > now + 60000 || now - checkedAt > 180000) {
+    if (!Number.isFinite(checkedAt) || checkedAt > now + 60000 || now - checkedAt >= maxSnapshotAge) {
       throw new Error('Status snapshot is stale or invalid');
     }
     const states = {};
@@ -36,9 +39,9 @@
       if (!['operational', 'disrupted'].includes(state)) throw new Error('Invalid service status');
       states[service] = state;
     }
-    return { checkedAt, states };
+    return { checkedAt, expiresAt: checkedAt + maxSnapshotAge, states };
   }
-  const api = { releaseDownloads, serviceStatus };
+  const api = { releaseDownloads, serviceStatus, checkInterval };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PapyrusSite = api;
 })(globalThis);
