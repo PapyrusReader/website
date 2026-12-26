@@ -24,7 +24,9 @@ test('status snapshots report monitored results and reject stale or incomplete d
   const now = Date.now();
   const snapshot = { checked_at: new Date(now).toISOString(), services: { api: 'operational', sync: 'disrupted' } };
   assert.deepEqual(serviceStatus(snapshot, now).states, snapshot.services);
-  assert.throws(() => serviceStatus(snapshot, now + 180001));
+  const fourHours = 4 * 60 * 60 * 1000;
+  assert.deepEqual(serviceStatus(snapshot, now + fourHours).states, snapshot.services);
+  assert.throws(() => serviceStatus(snapshot, now + fourHours + 15 * 60 * 1000 + 1));
   assert.throws(() => serviceStatus(snapshot, now - 60001));
   assert.throws(() => serviceStatus({ ...snapshot, checked_at: 'invalid' }, now));
   assert.throws(() => serviceStatus({ ...snapshot, services: { api: 'operational' } }, now));

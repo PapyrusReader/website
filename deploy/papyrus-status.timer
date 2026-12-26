@@ -1,9 +1,9 @@
 [Unit]
-Description=Check Papyrus services once a minute
+Description=Check Papyrus services every four hours
 
 [Timer]
 OnBootSec=15s
-OnUnitActiveSec=60s
+OnUnitActiveSec=4h
 AccuracySec=1s
 
 [Install]
