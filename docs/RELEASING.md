@@ -1,10 +1,35 @@
 # Releasing the website
 
-The website has its own version in `package.json`, independent of the Papyrus
-app and server. Send ordinary changes to `development` without bumping the
-version. The **Website build** workflow checks pull requests and pushes to
-`development` and `master`. Production deployment happens through the separate
-**Website release** workflow.
+Merging a pull request into `master` publishes the website automatically when
+the version in `package.json` is higher than the previous version on `master`.
+The website has its own version, independent of the Papyrus app and server.
+
+## Publish a release
+
+Include the site changes and the version bump in the same pull request
+against `master`. Run `npm version patch --no-git-tag-version` on the source
+branch to update both `package.json` and `package-lock.json`. Use `minor` or
+`major` for a larger increment. If `development` already contains the changes
+and the new version, open the pull request directly from `development`.
+
+Once the **build** check passes and the pull request is approved, choose
+**Create a merge commit**. The [Website release workflow](../.github/workflows/release.yml)
+tests, builds and deploys the merged commit. It verifies the revision at
+[version.json](https://papyrus-reader.com/version.json) before creating the
+version tag and publishing the archive and checksum on GitHub.
+
+If you prefer to prepare the pull request from the command line, run
+`scripts/prepare-release.sh MAJOR.MINOR.PATCH` from a clean checkout of
+the latest `development` with the GitHub CLI signed in. The script creates
+a branch, incorporates `master`, bumps the version and opens the pull request.
+
+## Retry a failed release
+
+After correcting the cause, rerun the failed jobs on the original release
+run. You can also run **Website release** manually on `master` while it still
+points to the release commit. If the tag belongs to a different commit,
+use a new version. See the [deployment guide](DEPLOYMENT.md) for host
+configuration and rollback.
 
 ## Check the build
 
@@ -29,31 +54,3 @@ embeds the stylesheet and early theme script in both pages. It adds a content
 hash to asset URLs and writes the website version and build revision to
 `build/version.json`. The release workflow supplies the revision through
 `BUILD_REVISION`.
-
-## Prepare a release
-
-Start from a clean checkout at the tested tip of `origin/development` with
-the GitHub CLI signed in. Replace `MAJOR.MINOR.PATCH` with the next website
-version.
-
-```sh
-scripts/prepare-release.sh MAJOR.MINOR.PATCH
-```
-
-The script creates a release branch, merges `origin/master`, updates
-`package.json` and `package-lock.json`, then pushes the branch and opens a
-pull request against `master`. Review the changes and use **Create a merge
-commit**. Bring production fixes back into `development` before preparing
-the next release.
-
-## Verify publication or retry
-
-A push to `master` that increases the version in `package.json` triggers
-publication. The workflow tests the site, packages the build and deploys
-it using the [production environment](DEPLOYMENT.md). It checks that the
-revision in the public `version.json` matches the release commit before
-publishing the archive and its SHA-256 checksum on GitHub.
-
-For the first deployment or a retry of the same version, run **Website
-release** manually from `master` in GitHub Actions. If the version tag already
-points to a different commit, prepare a new version instead.
