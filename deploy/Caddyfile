@@ -9,6 +9,11 @@
 	}
 	handle {
 		root * /srv/site/current
+		@statusPage path /status/ /status/index.html
+		templates @statusPage {
+			root /srv/status
+			mime text/html
+		}
 		@versioned {
 			path /css/* /js/* /public/*
 			query v=*
